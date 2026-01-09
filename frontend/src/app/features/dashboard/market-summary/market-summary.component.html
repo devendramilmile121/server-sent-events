@@ -1,0 +1,35 @@
+@if (summary()) {
+  <div class="market-summary">
+    <h2 class="summary-title">Market Summary</h2>
+    <div class="summary-grid">
+      <div class="summary-item">
+        <div class="summary-icon">📊</div>
+        <div class="summary-content">
+          <span class="summary-label">Total Volume</span>
+          <span class="summary-value">{{ formatVolume(summary()!.totalVolume) }}</span>
+        </div>
+      </div>
+      <div class="summary-item">
+        <div class="summary-icon">👥</div>
+        <div class="summary-content">
+          <span class="summary-label">Active Traders</span>
+          <span class="summary-value">{{ formatNumber(summary()!.activeTraders) }}</span>
+        </div>
+      </div>
+      <div class="summary-item">
+        <div class="summary-icon">🟢</div>
+        <div class="summary-content">
+          <span class="summary-label">Market Status</span>
+          <span class="summary-value status-open">{{ summary()!.marketStatus }}</span>
+        </div>
+      </div>
+      <div class="summary-item">
+        <div class="summary-icon">🕐</div>
+        <div class="summary-content">
+          <span class="summary-label">Last Update</span>
+          <span class="summary-value">{{ formatTime(summary()!.timestamp) }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+}

@@ -1,0 +1,30 @@
+<div class="notifications-panel">
+  <h2 class="panel-title">
+    <span class="title-icon">🔔</span>
+    Live Notifications
+  </h2>
+  <div class="notifications-list">
+    @for (notification of notifications(); track notification.id) {
+      <div 
+        class="notification-item"
+        [class.info]="notification.type === 'info'"
+        [class.success]="notification.type === 'success'"
+        [class.warning]="notification.type === 'warning'"
+        [class.error]="notification.type === 'error'">
+        <div class="notification-icon">
+          {{ getIcon(notification.type) }}
+        </div>
+        <div class="notification-content">
+          <p class="notification-message">{{ notification.message }}</p>
+          <span class="notification-time">{{ formatTime(notification.timestamp) }}</span>
+        </div>
+      </div>
+    }
+    @if (notifications().length === 0) {
+      <div class="empty-state">
+        <span class="empty-icon">📭</span>
+        <p>No notifications yet...</p>
+      </div>
+    }
+  </div>
+</div>

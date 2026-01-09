@@ -1,0 +1,36 @@
+<div class="stock-card" [class.updated]="isUpdated()">
+  <div class="stock-header">
+    <h3 class="stock-symbol">{{ stock().symbol }}</h3>
+    <span class="trend-badge" [class.up]="stock().trend === 'Up'" [class.down]="stock().trend === 'Down'">
+      <span class="trend-icon">{{ stock().trend === 'Up' ? '↑' : stock().trend === 'Down' ? '↓' : '→' }}</span>
+      {{ stock().trend }}
+    </span>
+  </div>
+  
+  <div class="stock-price">
+    <span class="price">${{ stock().price.toFixed(2) }}</span>
+  </div>
+  
+  <div class="stock-stats">
+    <div class="stat">
+      <span class="stat-label">Change</span>
+      <span class="stat-value" [class.positive]="stock().change > 0" [class.negative]="stock().change < 0">
+        {{ stock().change > 0 ? '+' : '' }}{{ stock().change.toFixed(2) }}
+      </span>
+    </div>
+    <div class="stat">
+      <span class="stat-label">Change %</span>
+      <span class="stat-value" [class.positive]="stock().changePercent > 0" [class.negative]="stock().changePercent < 0">
+        {{ stock().changePercent > 0 ? '+' : '' }}{{ stock().changePercent.toFixed(2) }}%
+      </span>
+    </div>
+  </div>
+  
+  <div class="stock-footer">
+    <div class="volume">
+      <span class="volume-label">Volume:</span>
+      <span class="volume-value">{{ formatVolume(stock().volume) }}</span>
+    </div>
+    <div class="timestamp">{{ formatTime(stock().timestamp) }}</div>
+  </div>
+</div>

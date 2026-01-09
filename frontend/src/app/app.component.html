@@ -1,0 +1,42 @@
+<div class="app-container">
+  <header class="app-header">
+    <h1 class="app-title">
+      <span class="title-icon">📈</span>
+      Stock Market Dashboard
+    </h1>
+    <div class="connection-status" [class.connected]="isConnected()">
+      <span class="status-dot"></span>
+      <span class="status-text">{{ isConnected() ? 'Live' : 'Disconnected' }}</span>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <section class="market-section">
+      <app-market-summary [summary]="marketSummary()"></app-market-summary>
+    </section>
+
+    <section class="stocks-section">
+      <h2 class="section-title">Live Stock Prices</h2>
+      <div class="stocks-grid">
+        @for (stock of stocks(); track stock.symbol) {
+          <app-stock-card [stock]="stock"></app-stock-card>
+        }
+      </div>
+      @if (stocks().length === 0) {
+        <div class="loading-state">
+          <div class="spinner"></div>
+          <p>Connecting to market data stream...</p>
+        </div>
+      }
+    </section>
+
+    <aside class="notifications-section">
+      <app-notifications [notifications]="notifications()"></app-notifications>
+    </aside>
+  </main>
+
+  <footer class="app-footer">
+    <p>Built with .NET 10 Server-Sent Events & Angular</p>
+    <p class="footer-note">Real-time market data simulation</p>
+  </footer>
+</div>
