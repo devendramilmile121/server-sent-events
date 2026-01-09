@@ -45,15 +45,35 @@ The application will be available at `http://localhost:4200`
 
 ```
 frontend/src/app/
-├── components/
-│   ├── stock-card/           # Individual stock display
-│   ├── market-summary/        # Market statistics
-│   └── notifications/         # Notification feed
-├── services/
-│   └── sse.service.ts         # SSE connection handling
-├── models/
-│   └── market.models.ts       # TypeScript interfaces
-└── app.component.ts           # Main application component
+├── core/
+│   ├── interfaces/            # TypeScript interfaces
+│   │   ├── stock-quote.interface.ts
+│   │   ├── market-summary.interface.ts
+│   │   ├── notification.interface.ts
+│   │   └── index.ts
+│   └── services/              # Core services
+│       ├── sse.service.ts     # SSE connection handling
+│       └── index.ts
+├── features/
+│   └── dashboard/
+│       ├── stock-card/        # Individual stock display
+│       │   ├── stock-card.component.ts
+│       │   ├── stock-card.component.html
+│       │   └── stock-card.component.css
+│       ├── market-summary/    # Market statistics
+│       │   ├── market-summary.component.ts
+│       │   ├── market-summary.component.html
+│       │   └── market-summary.component.css
+│       └── notifications/      # Notification feed
+│           ├── notifications.component.ts
+│           ├── notifications.component.html
+│           └── notifications.component.css
+├── environments/
+│   ├── environment.ts
+│   └── environment.prod.ts
+├── app.component.ts           # Root component logic
+├── app.component.html         # Root component template
+└── app.component.css          # Root component styles
 ```
 
 ## Components
@@ -152,7 +172,7 @@ interface Notification {
 ## Configuration
 
 ### API URL
-Edit `src/app/services/sse.service.ts`:
+Edit `src/app/core/services/sse.service.ts`:
 ```typescript
 private readonly API_URL = 'http://localhost:5000';
 ```
@@ -224,7 +244,7 @@ ng lint
 ### Can't Connect to Backend
 - Ensure backend is running on `http://localhost:5000`
 - Check CORS configuration in backend
-- Verify API_URL in `sse.service.ts`
+- Verify API_URL in `core/services/sse.service.ts`
 
 ### Blank Screen
 - Check browser console for errors

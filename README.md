@@ -55,18 +55,31 @@ frontend/src/app/
 │   ├── interfaces/           # TypeScript interfaces
 │   │   ├── stock-quote.interface.ts
 │   │   ├── market-summary.interface.ts
-│   │   └── notification.interface.ts
+│   │   ├── notification.interface.ts
+│   │   └── index.ts          # Barrel export
 │   └── services/             # Core services
-│       └── sse.service.ts
+│       ├── sse.service.ts    # Server-Sent Events service
+│       └── index.ts          # Barrel export
 ├── features/                 # Feature modules
 │   └── dashboard/            # Dashboard feature
-│       ├── stock-card/
-│       ├── market-summary/
-│       └── notifications/
+│       ├── stock-card/       # Stock card component (3 files)
+│       │   ├── stock-card.component.ts
+│       │   ├── stock-card.component.html
+│       │   └── stock-card.component.css
+│       ├── market-summary/   # Market summary component (3 files)
+│       │   ├── market-summary.component.ts
+│       │   ├── market-summary.component.html
+│       │   └── market-summary.component.css
+│       └── notifications/    # Notifications component (3 files)
+│           ├── notifications.component.ts
+│           ├── notifications.component.html
+│           └── notifications.component.css
 ├── environments/             # Environment configs
 │   ├── environment.ts
 │   └── environment.prod.ts
-└── app.component.ts         # Root component
+├── app.component.ts          # Root component logic
+├── app.component.html        # Root component template
+└── app.component.css         # Root component styles
 ```
 
 **Key Design Patterns:**

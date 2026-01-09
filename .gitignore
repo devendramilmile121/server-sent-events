@@ -1,25 +1,47 @@
-# Backend
+# Backend (.NET)
 bin/
 obj/
 *.user
 *.suo
 *.log
 publish/
+*.dll
+*.pdb
+*.cache
+*.runtimeconfig.json
+*.deps.json
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+[Aa][Rr][Mm]/
+[Aa][Rr][Mm]64/
+bld/
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
 
-# Frontend
+# Frontend (Angular/Node)
 node_modules/
 dist/
 .angular/
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+*.tsbuildinfo
+.npm
+.eslintcache
 
 # IDE
 .vscode/
+.vs/
 .idea/
 *.swp
 *.swo
 *~
+*.code-workspace
+.vscode-test/
 
 # OS
 .DS_Store
